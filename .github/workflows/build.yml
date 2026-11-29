@@ -35,13 +35,15 @@ jobs:
           archive: false
 
   build-arm64:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         arch: [arm64]
     env:
         ARCH: ${{ matrix.arch }}
     steps:
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
       - name: Checkout Repository
         uses: actions/checkout@v7
         with:
@@ -57,13 +59,15 @@ jobs:
           archive: false
 
   build-armhf:
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-latest
     strategy:
       matrix:
         arch: [armhf]
     env:
         ARCH: ${{ matrix.arch }}
     steps:
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
       - name: Checkout Repository
         uses: actions/checkout@v7
         with:
