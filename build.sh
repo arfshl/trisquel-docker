@@ -1,5 +1,5 @@
 # export the env
-export RELEASE=$(curl -s https://archive.trisquel.org/trisquel/meta-release | grep "Dist:" | tail -n 1 | cut -d' ' -f2)
+export RELEASE=$(curl -s http://archive.trisquel.org/trisquel/meta-release | grep "Dist:" | tail -n 1 | cut -d' ' -f2)
 case "$ARCH" in
     armhf) ARCH_DOCKER=arm ;;
     ppc64el) ARCH_DOCKER=ppc64le ;;
@@ -13,7 +13,7 @@ echo "ARCH=$ARCH" >> "$GITHUB_OUTPUT"
 sudo apt install -yq mmdebstrap
 curl -L -o /tmp/keyring.deb http://ftp.us.debian.org/debian/pool/main/d/debian-archive-keyring/debian-archive-keyring_2025.1_all.deb
 sudo apt install -yq /tmp/keyring.deb
-curl -L -o /tmp/trisquelkey.deb https://archive.trisquel.org/trisquel/pool/main/t/trisquel-keyring/trisquel-keyring_2023.02.07_all.deb
+curl -L -o /tmp/trisquelkey.deb http://archive.trisquel.org/trisquel/pool/main/t/trisquel-keyring/trisquel-keyring_2023.02.07_all.deb
 sudo apt install -yq /tmp/trisquelkey.deb
 
 # start build with mmdebstrap
